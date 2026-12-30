@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0d0d0d"/><svg x="71.7" y="96.0" width="368.6" height="320.1" viewBox="0 0 243 211" fill="none">
+<g clip-path="url(#clip0_107_22)">
+<path d="M121.388 105.125L159.744 198.933L242.776 210.25H242.775C192.991 145.978 152.156 75.25 121.388 0C90.619 75.25 49.785 145.978 0 210.25L83.031 198.933L121.388 105.125Z" fill="white"/>
+<mask id="mask0_107_22" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="243" height="211">
+<path d="M121.388 105.125L159.744 198.933L242.776 210.25H242.775C192.991 145.978 152.156 75.25 121.388 0C90.619 75.25 49.785 145.978 0 210.25L83.031 198.933L121.388 105.125Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_107_22)">
+<path d="M121.388 105.125L159.744 198.933L242.776 210.25H242.775C192.991 145.978 152.156 75.25 121.388 0C90.619 75.25 49.785 145.978 0 210.25L83.031 198.933L121.388 105.125Z" stroke-width="2" stroke-miterlimit="10" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_107_22">
+<rect width="242.776" height="210.25" fill="white"/>
+</clipPath>
+</defs>
+</svg></svg>
