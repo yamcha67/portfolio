@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Qureshi, designer in Calgary</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <a class="logo" href="./"><img src="assets/logo.svg" alt="Ali Qureshi, home" width="33" height="29"></a>
+  <button class="menu" type="button" aria-haspopup="dialog" aria-controls="overlay">MENU</button>
+  <p class="intro">Creative problem solver crafting clean,<br>thoughtful web and product experiences.</p>
+  <h1><svg class="headline" viewBox="98 629 1315 299" preserveAspectRatio="none" role="img" aria-label="Ali Qureshi"><text x="88" y="868" style="--i:0">a</text><text x="242" y="868" style="--i:1">l</text><text x="304.5" y="868" style="--i:2">i</text><text x="410.9" y="868" style="--i:3">q</text><text x="587.6" y="868" style="--i:4">u</text><text x="753.4" y="868" style="--i:5">r</text><text x="860.4" y="868" style="--i:6">e</text><text x="1023.4" y="868" style="--i:7">s</text><text x="1175.8" y="868" style="--i:8">h</text><text x="1343.2" y="868" style="--i:9">i</text></svg></h1>
+  <img class="photo" src="assets/portrait.png" alt="Black and white portrait of Ali">
+</header>
+<dialog class="overlay" id="overlay" aria-label="Site menu">
+  <button class="close" type="button">CLOSE</button>
+  <nav class="links">
+    <a href="#works"><i>01</i><span><b>Works</b></span></a>
+    <a href="#about"><i>02</i><span><b>About</b></span></a>
+    <a href="#contact"><i>03</i><span><b>Contact</b></span></a>
+  </nav>
+  <div class="meta">
+    <a href="#" aria-label="Behance"><img src="assets/behance.svg" alt="" width="25" height="16"></a>
+    <a href="#" aria-label="Dribbble"><img src="assets/dribbble.svg" alt="" width="18" height="18"></a>
+    <span>Calgary, Alberta</span>
+  </div>
+</dialog>
+<main>
+  <section class="works" id="works">
+    <h2>Selected Works</h2>
+    <ul class="cards">
+      <li><a href="#"><h3>Beet Music</h3><span>website</span><img src="assets/beet-music.svg" alt="" width="133" height="169"></a></li>
+      <li><a href="#"><h3>Spotify</h3><span>logo</span><img src="assets/spotify.svg" alt="" width="141" height="141"></a></li>
+      <li><a href="#"><h3>Fontboy</h3><span>app</span><img src="assets/fontboy.svg" alt="" width="187" height="134"></a></li>
+    </ul>
+    <ol class="list">
+      <li><a href="#"><i>01</i><b>Kuaint Travel</b><time>2026</time></a></li>
+      <li><a href="#"><i>02</i><b>Dragon Ball Revolution</b><time>2026</time></a></li>
+      <li><a href="#"><i>03</i><b>Beet Music</b><time>2024</time></a></li>
+      <li><a href="#"><i>04</i><b>Spotify</b><time>2021</time></a></li>
+    </ol>
+  </section>
+  <p class="about" id="about">Ali Qureshi brings years<br class="m"> of experience working<br class="m"> with<br class="d"> established brands<br class="m"> and design studios<br class="m"> across branding,<br class="d"> digital,<br class="m"> and visual identity<br class="m"> systems.</p>
+  <section class="contact" id="contact">
+    <h2><svg class="headline" viewBox="77 2541 1081 235" preserveAspectRatio="none" role="img" aria-label="Let’s talk"><text x="57" y="2775" style="--i:0">l</text><text x="119.9" y="2775" style="--i:1">e</text><text x="282" y="2775" style="--i:2">t</text><text x="400" y="2775" style="--i:3">’</text><text x="448.4" y="2775" style="--i:4">s</text><text x="646.2" y="2775" style="--i:5">t</text><text x="759.3" y="2775" style="--i:6">a</text><text x="913.6" y="2775" style="--i:7">l</text><text x="976.5" y="2775" style="--i:8">k</text></svg></h2>
+    <p>Like my work? Start a Project<br>Together.</p>
+    <a class="button" href="mailto:hello@example.com">contact me</a>
+  </section>
+</main>
+<footer>
+  <nav><a href="#" aria-label="Behance"><img src="assets/behance.svg" alt="" width="25" height="16"></a><a href="#" aria-label="Dribbble"><img src="assets/dribbble.svg" alt="" width="18" height="18"></a></nav>
+  <span>Ali Qureshi</span>
+</footer>
+<script>
+  const overlay = document.getElementById('overlay');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer, after;
+
+  function openMenu() {
+    clearTimeout(timer);
+    after = null;
+    if (!overlay.open) overlay.showModal();
+    overlay.getBoundingClientRect(); // lets the opening transition start from closed
+    overlay.classList.add('open');
+  }
+  function closeMenu(then) {
+    after = then;
+    overlay.classList.remove('open');
+    clearTimeout(timer);
+    timer = setTimeout(() => overlay.close(), still.matches ? 0 : 600);
+  }
+  overlay.addEventListener('close', () => {
+    overlay.classList.remove('open');
+    if (after) after();
+    after = null;
+  });
+  overlay.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
+  document.querySelector('.menu').addEventListener('click', openMenu);
+  overlay.querySelector('.close').addEventListener('click', () => closeMenu());
+  overlay.querySelectorAll('.links a').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    closeMenu(() => document.querySelector(link.hash).scrollIntoView());
+  }));
+
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      seen.unobserve(entry.target);
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.works h2, .cards li, .list li, .about, .contact p, .button').forEach(el => {
+      el.classList.add('reveal');
+      if (el.matches('.cards li')) el.style.setProperty('--delay', [...el.parentNode.children].indexOf(el) * 0.12 + 's');
+      seen.observe(el);
+    });
+  }
+  // Hero headlines: letters rise into view once the font is ready
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const headlines = document.querySelectorAll('.headline');
+    headlines.forEach(svg => svg.classList.add('wait'));
+    document.fonts.ready.then(() => {
+      const view = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        view.unobserve(entry.target);
+      }), { threshold: 0.3 });
+      headlines.forEach(svg => view.observe(svg));
+    });
+  }
+</script>
+</body>
+</html>
