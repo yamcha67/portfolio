@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Qureshi, designer in Calgary</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="cursor" aria-hidden="true"></div>
 <header class="hero">
   <a class="logo" href="./"><img src="assets/logo.svg" alt="Ali Qureshi, home" width="33" height="29"></a>
   <button class="menu" type="button" aria-haspopup="dialog" aria-controls="overlay">MENU</button>
@@ -54,6 +58,7 @@
   <span>Ali Qureshi</span>
 </footer>
 <script>
+  const root = document.documentElement;
   const overlay = document.getElementById('overlay');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let timer, after;
@@ -108,6 +113,37 @@
       }), { threshold: 0.3 });
       headlines.forEach(svg => view.observe(svg));
     });
+  }
+  // Ring cursor, for mouse and trackpad users only
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ring = document.querySelector('.cursor');
+    let x = 0, y = 0, rx = 0, ry = 0, frame = 0;
+
+    function follow() {
+      const ease = still.matches ? 1 : 0.22;
+      rx += (x - rx) * ease;
+      ry += (y - ry) * ease;
+      ring.style.translate = `${rx}px ${ry}px`;
+      frame = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(follow) : 0;
+    }
+    function hide() {
+      root.classList.remove('has-cursor');
+    }
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return hide();
+      x = e.clientX;
+      y = e.clientY;
+      if (!root.classList.contains('has-cursor')) { rx = x; ry = y; root.classList.add('has-cursor'); }
+      ring.classList.toggle('active', !!e.target.closest('a, button'));
+      if (!frame) frame = requestAnimationFrame(follow);
+    });
+    addEventListener('pointerdown', () => ring.classList.add('down'));
+    addEventListener('pointerup', () => ring.classList.remove('down'));
+    root.addEventListener('pointerleave', hide);
+
+    // An open dialog sits above the page, so the ring moves into it with the menu
+    new MutationObserver(() => (overlay.open ? overlay : document.body).append(ring))
+      .observe(overlay, { attributes: true, attributeFilter: ['open'] });
   }
 </script>
 </body>
