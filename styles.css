@@ -35,8 +35,8 @@ h1 svg{position:absolute;left:calc(53 * var(--u));top:calc(629 * var(--u));width
 .list b{font-weight:500;font-size:calc(30.4 * var(--u));transition:translate .2s}
 .list time{margin-left:auto;font-size:calc(18 * var(--u))}
 .list a:hover b{translate:calc(8 * var(--u))}
-.about{margin:calc(82 * var(--u)) 0 0 calc(56 * var(--u));font-size:calc(57.7 * var(--u));line-height:calc(75.5 * var(--u))}
-.about{white-space:nowrap}
+.about{margin:calc(82 * var(--u)) 0 0 calc(56 * var(--u));font-size:calc(62.5 * var(--u));line-height:calc(75.5 * var(--u))}
+.about{margin-right:calc(56 * var(--u))}
 br.m{display:none}
 .contact{height:calc(853 * var(--u))}
 .contact h2 svg{position:absolute;left:calc(77 * var(--u));top:calc(205 * var(--u));width:calc(1081 * var(--u));height:calc(236 * var(--u))}
@@ -173,6 +173,7 @@ h1 svg{top:calc(629 * var(--u) + 72px)}
 .photo{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .photo:focus-visible{outline:2px solid var(--fg);outline-offset:8px}
 
+@media (max-width:700px){.about{margin-right:calc(20 * var(--u));text-wrap:pretty}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Motion: skipped entirely for people who prefer reduced motion */
