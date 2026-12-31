@@ -11,12 +11,12 @@ img{display:block;max-width:none}
 h1,h2,h3{font-weight:600}
 .hero,.works,.contact,footer{position:relative}
 .hero>*,.works h2,.cards,.list,.contact>*,footer>*{position:absolute}
-.hero{height:calc(984.5 * var(--u))}
+.hero{height:calc(1003.5 * var(--u))}
 .logo,.menu{top:calc(43.5 * var(--u));font-size:calc(18 * var(--u));line-height:calc(24 * var(--u));font-weight:600;z-index:3}
 .logo{left:calc(56 * var(--u))}
 .menu{right:calc(60 * var(--u));text-align:right}
 .intro{left:calc(58 * var(--u));top:calc(353 * var(--u));font-size:calc(23.5 * var(--u));line-height:calc(30 * var(--u))}
-h1 svg{position:absolute;left:calc(98 * var(--u));top:calc(629 * var(--u));width:calc(1315 * var(--u));height:calc(299 * var(--u))}
+h1 svg{position:absolute;left:calc(53 * var(--u));top:calc(629 * var(--u));width:calc(1399 * var(--u));height:calc(318 * var(--u))}
 .photo{left:calc(575.5 * var(--u));top:calc(102 * var(--u));width:calc(361 * var(--u));z-index:2}
 .works{height:calc(1040 * var(--u))}
 .works h2{left:calc(57 * var(--u));top:calc(27 * var(--u));font-size:calc(40.4 * var(--u));line-height:calc(52 * var(--u));white-space:nowrap}
@@ -159,7 +159,7 @@ footer nav a:last-child img,.meta a:last-of-type img{width:max(17px,calc(18 * va
 
 /* Tablets: the intro gets its own row above the portrait so it can be a readable size */
 @media (min-width:701px) and (max-width:1100px){
-.hero{height:calc(984.5 * var(--u) + 72px)}
+.hero{height:calc(1003.5 * var(--u) + 72px)}
 .intro{top:calc(43.5 * var(--u) + 56px);font-size:18px;line-height:1.35}
 .hero>.photo{top:calc(102 * var(--u) + 72px)}
 h1 svg{top:calc(629 * var(--u) + 72px)}
