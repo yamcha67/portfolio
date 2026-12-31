@@ -174,6 +174,7 @@ h1 svg{top:calc(629 * var(--u) + 72px)}
 .photo:focus-visible{outline:2px solid var(--fg);outline-offset:8px}
 
 @media (max-width:700px){.about{margin-right:calc(20 * var(--u));text-wrap:pretty}}
+.overlay .logo{position:absolute}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Motion: skipped entirely for people who prefer reduced motion */
