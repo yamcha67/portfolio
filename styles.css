@@ -17,7 +17,7 @@ h1,h2,h3{font-weight:600}
 .menu{right:calc(60 * var(--u));text-align:right}
 .intro{left:calc(58 * var(--u));top:calc(353 * var(--u));font-size:calc(23.5 * var(--u));line-height:calc(30 * var(--u))}
 h1 svg{position:absolute;left:calc(98 * var(--u));top:calc(629 * var(--u));width:calc(1315 * var(--u));height:calc(299 * var(--u))}
-.photo{left:calc(488.5 * var(--u));top:calc(99 * var(--u));width:calc(537 * var(--u));z-index:2}
+.photo{left:calc(575.5 * var(--u));top:calc(102 * var(--u));width:calc(361 * var(--u));z-index:2}
 .works{height:calc(1040 * var(--u))}
 .works h2{left:calc(57 * var(--u));top:calc(27 * var(--u));font-size:calc(40.4 * var(--u));line-height:calc(52 * var(--u));white-space:nowrap}
 .cards{left:calc(58 * var(--u));top:calc(100 * var(--u));width:calc(1395 * var(--u));display:grid;grid-template-columns:repeat(3,1fr);column-gap:calc(19.5 * var(--u))}
@@ -108,7 +108,7 @@ html:has(.overlay[open]){overflow:hidden}
 .menu{right:calc(20 * var(--u));top:calc(20 * var(--u))}
 .intro{left:calc(45 * var(--u));top:calc(108 * var(--u))}
 h1 svg{left:calc(20 * var(--u));top:calc(208 * var(--u));width:calc(401 * var(--u));height:calc(94.5 * var(--u))}
-.photo{left:0;top:calc(302 * var(--u));width:calc(440 * var(--u))}
+.photo{left:calc(54.5 * var(--u));top:calc(314 * var(--u));width:calc(331 * var(--u))}
 .works{height:calc(1867 * var(--u))}
 .works h2{left:calc(35 * var(--u));top:calc(9 * var(--u))}
 .cards{left:calc(20.5 * var(--u));top:calc(87 * var(--u));width:calc(400 * var(--u));grid-template-columns:1fr}
@@ -161,7 +161,7 @@ footer nav a:last-child img,.meta a:last-of-type img{width:max(17px,calc(18 * va
 @media (min-width:701px) and (max-width:1100px){
 .hero{height:calc(984.5 * var(--u) + 72px)}
 .intro{top:calc(43.5 * var(--u) + 56px);font-size:18px;line-height:1.35}
-.hero>.photo{top:calc(99 * var(--u) + 72px)}
+.hero>.photo{top:calc(102 * var(--u) + 72px)}
 h1 svg{top:calc(629 * var(--u) + 72px)}
 .works h2{top:0;font-size:28px;line-height:36px}
 .list b{font-size:19px}
@@ -169,12 +169,15 @@ h1 svg{top:calc(629 * var(--u) + 72px)}
 .contact p{font-size:16px;line-height:22px}
 }
 
+.photo{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.photo:focus-visible{outline:2px solid var(--fg);outline-offset:8px}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Motion: skipped entirely for people who prefer reduced motion */
 @media (prefers-reduced-motion:no-preference){
   .logo,.menu{animation:fade .8s ease both}
-  .photo{animation:fade 1.4s ease both}
+  .photo{animation:fade 1.4s ease both,hover 6s ease-in-out infinite}
   .intro{animation:rise .9s .25s cubic-bezier(.2,.7,.2,1) both}
   .reveal{opacity:0;translate:0 24px;transition:opacity .8s ease var(--delay,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--delay,0s)}
   .reveal.in{opacity:1;translate:0 0}
@@ -183,4 +186,5 @@ h1 svg{top:calc(629 * var(--u) + 72px)}
   .button:hover{translate:0 -2px}
 }
 @keyframes fade{from{opacity:0}}
+@keyframes hover{0%,100%{translate:0 0;rotate:-1.2deg}50%{translate:0 calc(-18 * var(--u));rotate:1.2deg}}
 @keyframes rise{from{opacity:0;translate:0 20px}}

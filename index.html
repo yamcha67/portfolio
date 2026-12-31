@@ -16,7 +16,7 @@
   <button class="menu" type="button" aria-haspopup="dialog" aria-controls="overlay">MENU</button>
   <p class="intro">Creative problem solver crafting clean,<br>thoughtful web and product experiences.</p>
   <h1><svg class="headline" viewBox="98 629 1315 299" preserveAspectRatio="none" role="img" aria-label="Ali Qureshi"><text x="88" y="868" style="--i:0">a</text><text x="242" y="868" style="--i:1">l</text><text x="304.5" y="868" style="--i:2">i</text><text x="410.9" y="868" style="--i:3">q</text><text x="587.6" y="868" style="--i:4">u</text><text x="753.4" y="868" style="--i:5">r</text><text x="860.4" y="868" style="--i:6">e</text><text x="1023.4" y="868" style="--i:7">s</text><text x="1175.8" y="868" style="--i:8">h</text><text x="1343.2" y="868" style="--i:9">i</text></svg></h1>
-  <img class="photo" src="assets/portrait.png" alt="Black and white portrait of Ali">
+  <img class="photo" role="button" tabindex="0" draggable="false" src="assets/portrait.png" alt="Ali’s head. Press to make it move">
 </header>
 <dialog class="overlay" id="overlay" aria-label="Site menu">
   <button class="close" type="button">CLOSE</button>
@@ -134,7 +134,7 @@
       x = e.clientX;
       y = e.clientY;
       if (!root.classList.contains('has-cursor')) { rx = x; ry = y; root.classList.add('has-cursor'); }
-      ring.classList.toggle('active', !!e.target.closest('a, button'));
+      ring.classList.toggle('active', !!e.target.closest('a, button, .photo'));
       if (!frame) frame = requestAnimationFrame(follow);
     });
     addEventListener('pointerdown', () => ring.classList.add('down'));
@@ -145,6 +145,23 @@
     new MutationObserver(() => (overlay.open ? overlay : document.body).append(ring))
       .observe(overlay, { attributes: true, attributeFilter: ['open'] });
   }
+  // Click or tap the head and it shakes around, then settles
+  const head = document.querySelector('.photo');
+  let wobble;
+  function poke() {
+    if (still.matches) return;
+    if (wobble) wobble.cancel();
+    const side = Math.random() < 0.5 ? -1 : 1;
+    // x, y (percent of the head's size), tilt (degrees), scale
+    wobble = head.animate([
+      [0, 0, 0, 1], [7, -5, 14, 1.06], [-7, 1, -12, 0.97], [5, -3, 8, 1.03], [-3, 1, -5, 1], [1, 0, 2, 1], [0, 0, 0, 1]
+    ].map(([x, y, tilt, size]) => ({ transform: `translate(${x * side}%, ${y}%) rotate(${tilt * side}deg) scale(${size})` })),
+    { duration: 1100, easing: 'ease-out' });
+  }
+  head.addEventListener('click', poke);
+  head.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); }
+  });
 </script>
 </body>
 </html>
