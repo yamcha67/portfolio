@@ -172,6 +172,20 @@ h1 svg{top:calc(629 * var(--u) + 72px)}
 .photo{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .photo:focus-visible{outline:2px solid var(--fg);outline-offset:8px}
 
+/* Fit the whole hero on screen: on short, wide windows the head and name scale with the height */
+@media (min-width:701px){
+.hero{--v:max(min(var(--u), calc(100svh / 965)), calc(var(--u) * .5));height:calc(984.5 * var(--v))}
+.intro{top:calc(353 * var(--v))}
+.hero>.photo{left:calc(50vw - 180.5 * var(--v));top:calc(102 * var(--v));width:calc(361 * var(--v))}
+h1 svg{left:calc(58 * var(--u));top:calc(629 * var(--v));width:calc(1315 * var(--v));height:calc(299 * var(--v))}
+}
+@media (min-width:701px) and (max-width:1100px){
+.hero{--v:max(min(var(--u), calc((100svh - 72px) / 965)), calc(var(--u) * .5));height:calc(984.5 * var(--v) + 72px)}
+.intro{top:calc(43.5 * var(--u) + 56px)}
+.hero>.photo{top:calc(102 * var(--v) + 72px)}
+h1 svg{top:calc(629 * var(--v) + 72px)}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Motion: skipped entirely for people who prefer reduced motion */
