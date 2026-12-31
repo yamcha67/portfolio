@@ -92,6 +92,7 @@ html:has(.overlay[open]){overflow:hidden}
 .headline.wait.in text{transform:none;transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(.15s + var(--i) * .055s)}
 
 .cursor{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;opacity:0;transition:scale .25s,opacity .2s,background-color .25s}
+.cursor::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;translate:-50% -50%}
 .has-cursor .cursor{opacity:1}
 .has-cursor,.has-cursor *{cursor:none!important}
 .cursor.active{scale:1.6;background:rgb(255 255 255/.12)}
